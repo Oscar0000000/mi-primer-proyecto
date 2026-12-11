@@ -1,2 +1,58 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+// UT3.4: paleta propia (negro y amarillo estilo Rockstar)
+:root {
+  /* Primary: amarillo */
+  --ion-color-primary: #fcaf17;
+  --ion-color-primary-rgb: 252, 175, 23;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #de9a14;
+  --ion-color-primary-tint: #fcb72e;
+
+  /* Secondary: rojo */
+  --ion-color-secondary: #c8102e;
+  --ion-color-secondary-rgb: 200, 16, 46;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #b00e28;
+  --ion-color-secondary-tint: #ce2843;
+
+  /* UT3.7: fuente personalizada (importada en global.scss) */
+  --ion-font-family: 'Oswald', 'Roboto', sans-serif;
+}
+
+// UT3.5: variables del modo oscuro en un mixin para reutilizarlas
+@mixin dark-theme-variables {
+  --ion-color-primary: #ffc533;
+  --ion-color-primary-rgb: 255, 197, 51;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #e0ad2d;
+  --ion-color-primary-tint: #ffcb47;
+
+  --ion-color-secondary: #ff4d5e;
+  --ion-color-secondary-rgb: 255, 77, 94;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #e04453;
+  --ion-color-secondary-tint: #ff5f6e;
+
+  --ion-background-color: #121212;
+  --ion-background-color-rgb: 18, 18, 18;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+}
+
+// UT3.13 Mejora 2: modo oscuro del sistema (si el usuario no ha elegido "claro")
+@media (prefers-color-scheme: dark) {
+  body:not(.tema-claro) {
+    @include dark-theme-variables;
+  }
+}
+
+// UT3.5 / UT4.12: modo oscuro activado manualmente desde Ajustes
+body.dark {
+  @include dark-theme-variables;
+}

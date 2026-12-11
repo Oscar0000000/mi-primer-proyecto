@@ -1,0 +1,31 @@
+<!-- UT2 Mejora 4: solo se muestra la tarjeta si hemos recibido una misión -->
+<!-- UT4 reto: toda la tarjeta es clicable y lleva al detalle -->
+<ion-card #card *ngIf="mision" [color]="mision.esPrincipal ? 'primary' : 'light'" (click)="verDetalle()">
+  <ion-item lines="none" [color]="mision.esPrincipal ? 'primary' : 'light'" [detail]="true">
+    <!-- El click del checkbox no debe abrir el detalle -->
+    <ion-checkbox
+      slot="start"
+      aria-label="Completada"
+      [checked]="mision.completada"
+      (click)="$event.stopPropagation()"
+      (ionChange)="onCheckboxChange($event)"
+    >
+    </ion-checkbox>
+
+    <!-- UT3.8: miniatura cuadrada para elementos de lista -->
+    <ion-thumbnail slot="start" *ngIf="mision.imagen">
+      <ion-img [src]="mision.imagen" [alt]="mision.juego"></ion-img>
+    </ion-thumbnail>
+
+    <ion-label [class.tachado]="mision.completada">
+      <!-- UT2 Mejora 3: pipes uppercase y date -->
+      <h2>{{ mision.titulo }}</h2>
+      <p>{{ mision.juego | uppercase }} · {{ mision.fechaLanzamiento | date: 'dd/MM/yyyy' }}</p>
+      <p>
+        <ion-icon [name]="mision.esPrincipal ? 'star' : 'star-outline'"></ion-icon>
+        {{ mision.esPrincipal ? 'Historia principal' : 'Misión secundaria' }}
+      </p>
+    </ion-label>
+  </ion-item>
+  <ion-note class="pista">⟵ Desliza para borrar</ion-note>
+</ion-card>

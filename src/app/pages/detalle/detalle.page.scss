@@ -1,0 +1,19 @@
+ion-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.insignias {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.descripcion {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+ion-button {
+  margin-top: 12px;
+}

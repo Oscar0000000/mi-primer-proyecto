@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <!-- UT4 reto, Mejora 3: botón atrás -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ajustes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ajustes</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Apariencia</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <!-- El valor se guarda con Ionic Storage y se aplica al reiniciar la app -->
+      <ion-toggle [(ngModel)]="modoOscuro" (ionChange)="cambiarModoOscuro()">Modo Oscuro</ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Jugador</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-input
+        label="Tu nombre"
+        labelPlacement="floating"
+        placeholder="Ej.: Niko"
+        [(ngModel)]="nombreUsuario"
+        (keyup.enter)="guardarNombre()"
+      ></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="guardarNombre()">
+      <ion-icon slot="start" name="save"></ion-icon>
+      Guardar nombre
+    </ion-button>
+  </div>
+</ion-content>

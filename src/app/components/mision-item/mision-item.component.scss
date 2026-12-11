@@ -1,0 +1,27 @@
+.tachado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* UT3.12: animación CSS sencilla al pasar el ratón */
+ion-card {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  touch-action: pan-y; /* permite hacer scroll vertical mientras deslizamos en horizontal */
+}
+
+ion-card:hover {
+  transform: scale(1.02);
+}
+
+ion-label ion-icon {
+  vertical-align: middle;
+}
+
+.pista {
+  display: block;
+  padding: 0 16px 8px;
+  font-size: 11px;
+  text-align: right;
+  opacity: 0.7;
+}

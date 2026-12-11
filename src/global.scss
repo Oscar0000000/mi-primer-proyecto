@@ -1,3 +1,6 @@
+/* UT3.7: fuente de Google Fonts (debe ir al principio del archivo) */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
@@ -30,8 +33,22 @@
  * -----------------------------------------------------
  * For more info, please see:
  * https://ionicframework.com/docs/theming/dark-mode
+ *
+ * Usamos la paleta "por clase": SettingsService añade .ion-palette-dark a <html>
+ * cuando el modo oscuro está activado (guardado con Ionic Storage).
  */
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+/* UT3.4: clase personalizada que usa las variables de la paleta */
+.card-sombreada {
+  --background: var(--ion-color-primary-shade);
+  --color: var(--ion-color-primary-contrast);
+}
+
+h1,
+h2 {
+  letter-spacing: 0.5px;
+}
